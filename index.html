@@ -1,63 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
   <title>CricChamp - 3D</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CricChamp 3D. Welcome to casual cricket.">
+  <meta name="theme-color" content="#073a78">
+  <link rel="icon" href="app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="hero">
-    <section class="hero-copy">
-      <h1 class="brand"><span class="brand-name">CRICCHAMP</span> <span class="brand-3d">3D</span></h1>
+  <main>
+    <section class="hero-copy" aria-label="CricChamp">
+      <h1 class="brand-title" aria-label="CricChamp 3D">
+        <span>CRICCHAMP</span><b aria-hidden="true">3D</b>
+      </h1>
 
-      <h2 class="tagline">
-        <span class="tagline-top">Welcome to</span>
-        <span class="tagline-bottom">CASUAL CRICKET</span>
+      <h2 class="welcome">
+        <span class="welcome-top">WELCOME TO</span>
+        <span class="welcome-bottom">CASUAL <i aria-hidden="true"></i> CRICKET</span>
       </h2>
 
       <div class="download-row" aria-label="Download CricChamp">
-        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.ffghub.cricchamp" aria-label="Get it on Google Play">
-          <span class="play-badge">
-            <span class="play-logo" aria-hidden="true"></span>
-            <span class="play-copy"><small>GET IT ON</small><strong>Google Play</strong></span>
-          </span>
+        <a class="store-badge google-badge" href="https://play.google.com/store/apps/details?id=com.ffghub.cricchamp" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 26 30" aria-hidden="true">
+            <path fill="#38c6f4" d="M0 0 26 15 0 30z"/>
+            <path fill="#48d16b" d="M0 16 22 0h4v30H0z"/>
+            <path fill="#ffd54a" d="M0 25 26 7v23H0z"/>
+          </svg>
+          <span><small>GET IT ON</small><strong>Google Play</strong></span>
         </a>
 
-        <span class="arrow" aria-hidden="true">←</span>
+        <svg class="arrow left" viewBox="0 0 34 26" aria-hidden="true">
+          <path d="M14 3 4 13l10 10M5 13h26" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
 
-        <a class="app-badge" href="#" aria-label="Download CricChamp">
-          <img src="app-icon.png" alt="CricChamp app icon" />
+        <a class="app-download" href="https://play.google.com/store/apps/details?id=com.ffghub.cricchamp" aria-label="Download CricChamp">
+          <img src="app-icon.png" width="282" height="282" alt="CricChamp app icon">
           <span>DOWNLOAD</span>
         </a>
 
-        <span class="arrow" aria-hidden="true">→</span>
+        <svg class="arrow right" viewBox="0 0 34 26" aria-hidden="true">
+          <path d="m20 3 10 10-10 10M29 13H3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
 
-        <a class="store-link" href="#" aria-label="Download on the App Store">
-          <img class="app-store-badge" src="app-store-badge.png" alt="Download on the App Store" />
-        </a>
+        <button type="button" class="soon" aria-label="Download on the App Store: coming soon">
+          <span class="store-badge app-store-badge">
+            <span class="apple" aria-hidden="true"></span>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </span>
+          <b>COMING SOON</b>
+        </button>
       </div>
     </section>
 
-    <section class="hero-visual" aria-labelledby="stadium-title">
-      <div class="stadium-image-wrap">
-        <img src="stadium.png" alt="CricChamp stadium" class="stadium-image" />
+    <section class="hero-visual" aria-label="CricChamp stadium">
+      <div class="stadium">
+        <img src="stadium.png" alt="CricChamp stadium">
       </div>
-      <h2 id="stadium-title" class="stadium-title">
-        <span>see you in</span>
+      <h2 class="see-you">
+        <span>SEE YOU IN</span>
         <strong>STADIUM</strong>
       </h2>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer>
     <p>
       <span>&copy; 2026 Favorite Fun Games Hub Pvt Ltd</span>
-      <span class="footer-separator">|</span>
+      <span class="footer-bar" aria-hidden="true">|</span>
       <a href="privacy-policy.html">Privacy Policy</a>
-      <span class="footer-separator">·</span>
+      <span aria-hidden="true">&middot;</span>
       <a href="terms-and-conditions.html">Terms and Conditions</a>
     </p>
   </footer>
+
+  <script>
+    document.querySelector(".soon").addEventListener("click", (event) => {
+      if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+        event.currentTarget.querySelector("b").animate([
+          { transform: "none" }, { transform: "translateY(-3px) scale(1.18)" },
+          { transform: "none" }, { transform: "scale(1.08)" }, { transform: "none" }
+        ], { duration: 600, easing: "ease-out" });
+      }
+    });
+  </script>
 </body>
 </html>
